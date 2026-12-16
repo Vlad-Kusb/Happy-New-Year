@@ -1,90 +1,199 @@
-@font-face
-{
-    font-family: Comic Sans MS;
-    src: url(fonts/comic.ttf), url(fonts/comici.ttf), url(fonts/comicbd.ttf), url(fonts/comicz.ttf);
+:root {
+    color-scheme: dark;
+    --night: #022430;
+    --snow: #f3f5e9;
+    --gold: #f4d77c;
+    --muted: #b7c8c8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
 }
 
 body {
-    background-color: #022430;
-    color: white;
-    font-family: "Comic Sans MS", cursive;
-    
+    margin: 0;
+    overflow-x: hidden;
+    color: var(--snow);
+    background: var(--night);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+#snow {
+    position: fixed;
+    z-index: 2;
+    inset: 0;
+    pointer-events: none;
+}
+
+.page {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 48px clamp(24px, 6vw, 88px);
+}
+
+.greeting {
+    width: min(1120px, 100%);
+    display: grid;
+    grid-template-columns: minmax(320px, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(12px, 3vw, 48px);
+}
+
+.greeting-copy {
+    position: relative;
+    z-index: 1;
+    padding: 24px 0;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 28px;
+    color: var(--gold);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.eyebrow span {
+    font-size: 1.4rem;
+    line-height: 1;
 }
 
 h1 {
-    text-align: center;
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(5rem, 9.5vw, 8.5rem);
+    font-weight: 400;
+    letter-spacing: -0.075em;
+    line-height: 0.82;
 }
 
-p {
-    text-align: center;
+h1 span {
+    display: inline-block;
+    margin-top: 0.16em;
+    color: var(--gold);
+    font-style: italic;
 }
 
-.green {
-    background:darkgreen;
+.message {
+    max-width: 390px;
+    margin: 34px 0 0;
+    color: var(--muted);
+    font-size: clamp(1rem, 1.5vw, 1.16rem);
+    line-height: 1.75;
 }
 
-.img {
+.signature {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin: 30px 0 0;
+    color: var(--snow);
+    font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Comic Neue", cursive;
+    font-style: normal;
+    font-size: 0.88rem;
+}
+
+.signature span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 14px rgba(244, 215, 124, 0.7);
+}
+
+.greeting-art {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    justify-self: end;
+}
+
+.snow-globe {
     display: block;
-    margin: auto auto auto auto;
+    width: 100%;
+    height: auto;
 }
 
-.border-radius {
-    border-radius: 100%;
+.dog {
+    position: absolute;
+    right: 4%;
+    bottom: 7%;
+    width: clamp(110px, 22%, 165px);
+    height: auto;
+    mix-blend-mode: lighten;
 }
 
-@-webkit-keyframes blink6 {
-    10% { transform: scale(1, 1) rotate(80deg); }
-    20% { transform: scale(0, 0) rotate(160deg); }
-    100% { transform: scale(0, 0) rotate(0deg); }
-   }
-   @keyframes blink6 {
-    10% { transform: scale(1, 1) rotate(80deg); }
-    20% { transform: scale(0, 0) rotate(160deg); }
-    100% { transform: scale(0, 0) rotate(0deg); }
-   }
-   #blink6 {
-     position: relative;
-     display: inline-block;
-     /* color: #fff; */
-     text-shadow: 0 0 10px #3d7a97;
-     /* background: #064578; */
-   }
-   #blink6:after, #blink6:before {
-     content: "";
-     position: absolute; top: 0; left: 0;
-     display: block;
-     width: 100px;
-     height: 100px;
-     background-image: 
-       radial-gradient(rgba(255,255,255,1), rgba(255,255,255,0) 30%),
-       linear-gradient(45deg, rgba(0,0,0,0) 49%, rgba(255,255,255,.4) 50%, rgba(0,0,0,0) 51%),
-       linear-gradient(135deg, rgba(0,0,0,0) 49%, rgba(255,255,255,.4) 50%, rgba(0,0,0,0) 51%);
-     -webkit-animation: blink6 10s linear infinite;
-     animation: blink6 10s linear infinite;
-     transform: scale(0, 0) rotate(0deg);
-   }
-   #blink6:before {
-     top: -30%;
-     right: 0; left: auto;
-     -webkit-animation-delay: 5s;
-     animation-delay: 5s;
-   }
+@media (max-width: 800px) {
+    .page {
+        padding: 44px 24px 28px;
+    }
 
-   #blink5 {
-    -webkit-animation: blink5 2s linear infinite;
-    animation: blink5 2s linear infinite;
-  }
-  @-webkit-keyframes blink5 {
-    0% { color: #1f3102; }
-    20% { color: #830e10; }
-    50% { color: #fedfb0; }
-    70% { color: #e9e5e1; }
-    100% { color: #303a43; }
-  }
-  @keyframes blink5 {
-    0% { color: #1f3102; }
-    20% { color: #830e10; }
-    50% { color: #fedfb0; }
-    70% { color: #e9e5e1; }
-    100% { color: #303a43; }
-  }
+    .greeting {
+        width: min(560px, 100%);
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .greeting-copy {
+        padding: 0;
+        text-align: center;
+    }
+
+    .eyebrow,
+    .signature {
+        justify-content: center;
+    }
+
+    .eyebrow {
+        margin-bottom: 22px;
+    }
+
+    h1 {
+        font-size: clamp(5rem, 17vw, 7.5rem);
+    }
+
+    .message {
+        margin: 26px auto 0;
+    }
+
+    .signature {
+        margin-top: 22px;
+    }
+
+    .greeting-art {
+        width: min(100%, 520px);
+        justify-self: center;
+        margin-top: -6px;
+    }
+
+    .dog {
+        right: 3%;
+        bottom: 6%;
+        width: clamp(95px, 23%, 145px);
+    }
+}
+
+@media (max-width: 420px) {
+    .page {
+        padding: 36px 16px 20px;
+    }
+
+    .eyebrow {
+        font-size: 0.72rem;
+    }
+
+    .message {
+        font-size: 0.98rem;
+    }
+}
